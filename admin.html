@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subikshana Works | Admin Panel</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background: #f5f6f8;
+  color: #171717;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* BUTTONS */
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.btn.primary { background: #ffc400; color: #111; }
+.btn.primary:hover { background: #ffb300; }
+.btn.dark { background: #171717; color: white; }
+.btn.dark:hover { background: #333; }
+.btn.light { background: #eee; color: #333; }
+.btn.light:hover { background: #e2e2e2; }
+.btn.danger { background: #fee2e2; color: #b91c1c; }
+.btn.danger:hover { background: #fecaca; }
+.btn.outline { background: transparent; color: #ffc400; border: 1.5px solid #ffc400; }
+.btn.outline:hover { background: #ffc40022; }
+.btn.small { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+.btn.full { width: 100%; padding: 14px; font-size: 15px; }
+
+/* FORMS */
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 14px;
+}
+
+input, select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 13px;
+  border: 1.5px solid #e2e2e2;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+  transition: .2s;
+}
+
+input:focus, select:focus {
+  border-color: #ffc400;
+  box-shadow: 0 0 0 3px #ffc40033;
+}
+
+input:disabled {
+  background: #f3f3f3;
+  color: #777;
+}
+
+.hint {
+  display: block;
+  font-weight: normal;
+  color: #999;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.error {
+  display: none;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 13px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  margin-bottom: 14px;
+}
+
+.error.show {
+  display: block;
+}
+
+/* NAVBAR */
+.navbar {
+  height: 76px;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 3px 15px #0002;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand h2 {
+  color: white;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.brand small {
+  display: block;
+  color: #ffc400;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 3px;
+}
+
+/* MAIN */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 35px auto 60px;
+}
+
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 15px;
+  margin-bottom: 26px;
+}
+
+.page-head small {
+  color: #999;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.page-head h1 {
+  font-size: 30px;
+  margin: 8px 0 6px;
+}
+
+.page-head p {
+  color: #777;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 15px #00000008;
+}
+
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #fff5cb;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  margin-bottom: 14px;
+}
+
+.stat-card h2 {
+  font-size: 27px;
+  margin-bottom: 4px;
+}
+
+.stat-card p {
+  color: #888;
+  font-size: 13px;
+}
+
+.search {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  font-size: 15px;
+}
+
+/* CUSTOMER CARDS */
+.customer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 15px;
+}
+
+.customer-card {
+  text-align: left;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 18px;
+  cursor: pointer;
+  transition: .2s;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: inherit;
+}
+
+.customer-card:hover {
+  border-color: #ffc400;
+  box-shadow: 0 6px 20px #0000000f;
+  transform: translateY(-2px);
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #171717;
+  color: #ffc400;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.customer-card h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.plate {
+  display: inline-block;
+  background: #fff5cb;
+  color: #6b4f00;
+  border: 1px solid #ffe28a;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.customer-card .vname {
+  color: #777;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: #f3f3f3;
+  color: #555;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 9px;
+  border-radius: 20px;
+}
+
+.chip.up { background: #fff3c4; color: #977000; }
+.chip.done { background: #dcfce7; color: #15803d; }
+
+.empty {
+  grid-column: 1 / -1;
+  background: white;
+  border: 2px dashed #e5e5e5;
+  border-radius: 14px;
+  padding: 40px 20px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.empty.bad {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+/* MODALS */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: #000a;
+  z-index: 200;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 14px;
+  overflow-y: auto;
+}
+
+.modal {
+  width: 100%;
+  max-width: 470px;
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 20px 50px #0005;
+}
+
+.modal.wide {
+  max-width: 680px;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-head h2 {
+  font-size: 20px;
+}
+
+.close-btn {
+  border: 0;
+  background: #eee;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.modal-actions.split {
+  justify-content: space-between;
+  border-top: 1px solid #eee;
+  padding-top: 18px;
+  margin-top: 22px;
+}
+
+.pass-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pass-row input {
+  flex: 1;
+}
+
+.pass-row .btn {
+  margin-top: 6px;
+}
+
+/* DETAILS */
+.detail-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #171717;
+  color: white;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.detail-top .avatar {
+  background: #ffc400;
+  color: #111;
+}
+
+.detail-top h3 {
+  font-size: 18px;
+}
+
+.detail-top small {
+  color: #bbb;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.info {
+  background: #f7f7f8;
+  border-radius: 11px;
+  padding: 12px 14px;
+}
+
+.info span {
+  display: block;
+  color: #999;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.info strong {
+  font-size: 15px;
+  word-break: break-all;
+}
+
+.info.pass {
+  grid-column: 1 / -1;
+  background: #fffbea;
+  border: 1px solid #ffe28a;
+}
+
+.pass-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pass-line strong {
+  flex: 1;
+  font-family: Consolas, monospace;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  font-size: 16px;
+  margin: 24px 0 12px;
+}
+
+.svc {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 13px 14px;
+  margin-bottom: 9px;
+}
+
+.svc h4 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.svc p {
+  color: #888;
+  font-size: 12px;
+}
+
+.svc-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.svc-empty {
+  color: #999;
+  font-size: 13px;
+  padding: 14px;
+  text-align: center;
+  border: 1px dashed #e5e5e5;
+  border-radius: 12px;
+  margin-bottom: 9px;
+}
+
+.service-form {
+  background: #f7f7f8;
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.service-form input,
+.service-form select {
+  margin-top: 0;
+}
+
+.service-form .btn {
+  grid-column: 1 / -1;
+}
+
+.service-form .form-label {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  font-weight: bold;
+  color: #444;
+}
+
+/* BILL */
+.modal.bill {
+  max-width: 860px;
+}
+
+.bill-sub {
+  color: #888;
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.bill-status {
+  font-size: 13px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  background: #fff7d6;
+  color: #7a5c00;
+}
+
+.bill-status.assigned {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.bill-form {
+  display: grid;
+  grid-template-columns: 1fr 140px auto;
+  gap: 10px;
+  background: #f7f7f8;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.bill-form input {
+  margin-top: 0;
+}
+
+.bill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #eee;
+  border-radius: 11px;
+  padding: 11px 14px;
+  margin-top: 9px;
+  font-size: 14px;
+}
+
+.bill-item .name {
+  font-weight: 600;
+}
+
+.bill-item .right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.bill-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #171717;
+  color: white;
+  border-radius: 11px;
+  padding: 13px 16px;
+  margin-top: 12px;
+}
+
+.bill-total-row span {
+  color: #ffc400;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.bill-total-row strong {
+  font-size: 18px;
+}
+
+.bill-preview-wrap {
+  background: #e9e9ec;
+  border-radius: 12px;
+  padding: 12px;
+  max-height: 520px;
+  overflow: auto;
+}
+
+#billPreview {
+  box-shadow: 0 4px 20px #0002;
+  width: 794px;
+  margin: 0 auto;
+}
+
+.chip.bill { background: #e0e7ff; color: #3730a3; }
+
+@media(max-width:650px) {
+  .bill-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bill-form input:first-child {
+    grid-column: 1 / -1;
+  }
+  .modal-actions.split {
+    flex-direction: column-reverse;
+  }
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 25px;
+  transform: translateX(-50%) translateY(120px);
+  background: #171717;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  z-index: 300;
+  transition: .3s;
+  box-shadow: 0 8px 25px #0004;
+  max-width: 90%;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+  .navbar {
+    padding: 0 5%;
+    height: 68px;
+  }
+
+  .brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand h2 {
+    font-size: 16px;
+  }
+
+  .container {
+    width: 92%;
+    margin-top: 25px;
+  }
+
+  .page-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-head h1 {
+    font-size: 24px;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 13px;
+  }
+
+  .stat-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+
+  .stat-card h2 {
+    font-size: 21px;
+  }
+
+  .stat-card p {
+    font-size: 11px;
+  }
+
+  .modal-bg {
+    padding: 14px 10px;
+  }
+
+  .modal {
+    padding: 18px;
+  }
+
+  .info-grid,
+  .service-form {
+    grid-template-columns: 1fr;
+  }
+
+  .svc {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .svc-actions {
+    justify-content: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ADMIN DASHBOARD -->
+<div class="hidden" id="dashView">
+  <header class="navbar">
+    <div class="brand">
+      <img src="logo.jpeg" alt="Subikshana Works Logo" onerror="this.style.display='none'">
+      <div>
+        <h2>SUBIKSHANA</h2>
+        <small>ADMIN PANEL</small>
+      </div>
+    </div>
+    <button class="btn outline small" id="logoutBtn">Logout</button>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <div>
+        <small>ADMIN DASHBOARD</small>
+        <h1>Customers</h1>
+        <p>Add customers, view their login details and manage their services.</p>
+      </div>
+      <button class="btn primary" id="addBtn">+ Add Customer</button>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <h2 id="statCustomers">0</h2>
+        <p>Customers</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <h2 id="statUpcoming">0</h2>
+        <p>Upcoming Services</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <h2 id="statCompleted">0</h2>
+        <p>Completed Services</p>
+      </div>
+    </section>
+
+    <input type="search" class="search" id="search" placeholder="🔍  Search by customer name, vehicle number or vehicle name">
+
+    <div class="customer-grid" id="customerList">
+      <div class="empty">Loading customers…</div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD / EDIT CUSTOMER -->
+<div class="modal-bg hidden" id="formModal">
+  <form class="modal" id="customerForm" novalidate>
+    <div class="modal-head">
+      <h2 id="formTitle">Add Customer</h2>
+      <button type="button" class="close-btn" data-close>×</button>
+    </div>
+
+    <label>Customer Name *
+      <input type="text" id="fName" placeholder="e.g. Ravi Kumar" required>
+    </label>
+
+    <label>Phone Number
+      <input type="tel" id="fPhone" placeholder="e.g. 98765 43210">
+    </label>
+
+    <label>Vehicle Number *
+      <input type="text" id="fVehicleNo" placeholder="TN 72 AB 1234" style="text-transform:uppercase" required>
+      <span class="hint" id="vehicleHint">The customer logs in with this number. It can't be changed later.</span>
+    </label>
+
+    <label>Vehicle Name *
+      <input type="text" id="fVehicleName" placeholder="e.g. Maruti Swift" required>
+    </label>
+
+    <label>Account Password *
+      <div class="pass-row">
+        <input type="text" id="fPassword" placeholder="At least 3 characters" required>
+        <button type="button" class="btn light small" id="genPass">Generate</button>
+      </div>
+      <span class="hint">Give this password to the customer along with their vehicle number.</span>
+    </label>
+
+    <div class="error" id="formError"></div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn light" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="saveBtn">Save Customer</button>
+    </div>
+  </form>
+</div>
+
+<!-- CUSTOMER DETAILS -->
+<div class="modal-bg hidden" id="detailModal">
+  <div class="modal wide">
+    <div class="modal-head">
+      <h2>Customer Details</h2>
+      <button type="button" class="close-btn" data-close>×</button>
+    </div>
+
+    <div id="detailBody"></div>
+
+    <h3 class="section-title">Services</h3>
+    <div id="serviceList"></div>
+
+    <form class="service-form" id="serviceForm" novalidate>
+      <span class="form-label">+ Add a service</span>
+      <input type="text" id="sTitle" placeholder="Service title (e.g. Oil Change)" required>
+      <input type="text" id="sDetails" placeholder="Details (e.g. Engine Oil Change)">
+      <input type="date" id="sDate" required>
+      <select id="sStatus">
+        <option value="upcoming">Upcoming</option>
+        <option value="completed">Completed</option>
+      </select>
+      <button type="submit" class="btn dark" id="addServiceBtn">Add Service</button>
+    </form>
+    <div class="error" id="serviceError" style="margin-top:10px"></div>
+
+    <div class="modal-actions split">
+      <button type="button" class="btn danger" id="deleteBtn">Delete Customer</button>
+      <button type="button" class="btn dark" id="editBtn">Edit Details</button>
+    </div>
+  </div>
+</div>
+
+<!-- BILL -->
+<div class="modal-bg hidden" id="billModal">
+  <div class="modal bill">
+    <div class="modal-head">
+      <div>
+        <h2>Bill</h2>
+        <p class="bill-sub" id="billSub"></p>
+      </div>
+      <button type="button" class="close-btn" data-close>×</button>
+    </div>
+
+    <div class="bill-status" id="billStatus"></div>
+
+    <form class="bill-form" id="billItemForm" novalidate>
+      <input type="text" id="bName" placeholder="Service or product name (e.g. Engine Oil)">
+      <input type="number" id="bPrice" placeholder="Price ₹" min="0" step="0.01" inputmode="decimal">
+      <button type="submit" class="btn dark" id="bAddBtn">+ Add</button>
+    </form>
+    <div class="error" id="billError" style="margin-top:10px"></div>
+
+    <div id="billItems"></div>
+    <div class="bill-total-row"><span>Total</span><strong id="billTotal">₹ 0.00</strong></div>
+
+    <h3 class="section-title">Bill Preview</h3>
+    <div class="bill-preview-wrap" id="billPreviewWrap">
+      <div id="billPreview"></div>
+    </div>
+
+    <div class="modal-actions split">
+      <button type="button" class="btn light" id="downloadBillBtn">⬇ Download Bill</button>
+      <button type="button" class="btn primary" id="assignBillBtn">Assign Bill to Customer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {
+  db, getSession, clearSession, normalizeVehicle, tidyVehicle,
+  esc, formatDate, todayISO, errorMessage
+} from "./firebase.js";
+import {
+  collection, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { billHTML, billTotal, money, newBillNo, fitPreview, downloadBill } from "./bill.js";
+
+// Only the admin (muthu / 123 on login.html) can open this page.
+if (getSession()?.role !== "admin") {
+  location.replace("login.html");
+  throw new Error("Not logged in as admin");
+}
+
+const authErrorMessage = errorMessage;
+const $ = id => document.getElementById(id);
+let customers = [];
+let unsubscribe = null;
+let openId = null;       // customer shown in the details popup
+let editingId = null;    // customer being edited (null = adding new)
+let showPassword = false;
+let billSid = null;      // service whose bill is open
+let draftBillNo = null;  // bill number used until the bill is first saved
+
+/* ---------- small helpers ---------- */
+function setError(id, msg) {
+  $(id).textContent = msg || "";
+  $(id).classList.toggle("show", !!msg);
+}
+
+let toastTimer;
+function toast(msg) {
+  $("toast").textContent = msg;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2800);
+}
+
+function busy(btn, on, text) {
+  if (on) { btn.dataset.label = btn.textContent; btn.textContent = text; }
+  else if (btn.dataset.label) { btn.textContent = btn.dataset.label; }
+  btn.disabled = on;
+}
+
+function openModal(id) { $(id).classList.remove("hidden"); document.body.style.overflow = "hidden"; }
+function closeModal(id) {
+  $(id).classList.add("hidden");
+  if (id === "detailModal") { openId = null; closeModal("billModal"); }
+  if (id === "billModal") billSid = null;
+  if (["formModal", "detailModal", "billModal"].every(m => $(m).classList.contains("hidden"))) {
+    document.body.style.overflow = "";
+  }
+}
+
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", e => {
+    if (e.target === bg || e.target.closest("[data-close]")) closeModal(bg.id);
+  });
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!$("formModal").classList.contains("hidden")) closeModal("formModal");
+  else if (!$("billModal").classList.contains("hidden")) closeModal("billModal");
+  else if (!$("detailModal").classList.contains("hidden")) closeModal("detailModal");
+});
+
+function makeId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+function randomPassword() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+  const arr = new Uint32Array(8);
+  crypto.getRandomValues(arr);
+  return Array.from(arr, n => chars[n % chars.length]).join("");
+}
+
+function counts(c) {
+  const list = c.services || [];
+  return {
+    up: list.filter(s => s.status === "upcoming").length,
+    done: list.filter(s => s.status === "completed").length
+  };
+}
+
+/* ---------- start ---------- */
+$("dashView").classList.remove("hidden");
+startListening();
+
+$("logoutBtn").addEventListener("click", () => {
+  stopListening();
+  clearSession();
+  location.replace("login.html");
+});
+
+/* ---------- live customer list ---------- */
+function startListening() {
+  if (unsubscribe) return;
+  unsubscribe = onSnapshot(collection(db, "customers"), snap => {
+    customers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    customers.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+    renderStats();
+    renderList();
+    if (openId) {
+      if (customers.some(c => c.id === openId)) { renderDetail(); if (billSid) renderBill(); }
+      else closeModal("detailModal");
+    }
+  }, err => {
+    $("customerList").innerHTML = `<div class="empty bad">${esc(authErrorMessage(err))}</div>`;
+  });
+}
+
+function stopListening() {
+  if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+  customers = [];
+  closeModal("formModal");
+  closeModal("billModal");
+  closeModal("detailModal");
+}
+
+function renderStats() {
+  let up = 0, done = 0;
+  customers.forEach(c => { const n = counts(c); up += n.up; done += n.done; });
+  $("statCustomers").textContent = customers.length;
+  $("statUpcoming").textContent = up;
+  $("statCompleted").textContent = done;
+}
+
+function renderList() {
+  const q = $("search").value.trim().toLowerCase();
+  const qPlate = normalizeVehicle(q);
+  const list = customers.filter(c => !q
+    || (c.name || "").toLowerCase().includes(q)
+    || (c.vehicleName || "").toLowerCase().includes(q)
+    || (qPlate && (c.vehicleKey || "").includes(qPlate)));
+
+  if (!customers.length) {
+    $("customerList").innerHTML = `<div class="empty">No customers yet.<br>Click <strong>+ Add Customer</strong> to add the first one.</div>`;
+    return;
+  }
+  if (!list.length) {
+    $("customerList").innerHTML = `<div class="empty">No customer matches "${esc(q)}".</div>`;
+    return;
+  }
+
+  $("customerList").innerHTML = list.map(c => {
+    const n = counts(c);
+    return `
+      <button class="customer-card" data-id="${esc(c.id)}">
+        <div class="avatar">${esc((c.name || "?").trim().charAt(0).toUpperCase())}</div>
+        <div>
+          <h3>${esc(c.name)}</h3>
+          <span class="plate">${esc(c.vehicleNo)}</span>
+          <p class="vname">🚗 ${esc(c.vehicleName)}</p>
+          <div class="chips">
+            <span class="chip up">${n.up} upcoming</span>
+            <span class="chip done">${n.done} completed</span>
+          </div>
+        </div>
+      </button>`;
+  }).join("");
+}
+
+$("search").addEventListener("input", renderList);
+
+$("customerList").addEventListener("click", e => {
+  const card = e.target.closest(".customer-card");
+  if (!card) return;
+  openId = card.dataset.id;
+  showPassword = false;
+  setError("serviceError", "");
+  $("serviceForm").reset();
+  $("sDate").value = todayISO();
+  renderDetail();
+  openModal("detailModal");
+});
+
+/* ---------- details popup ---------- */
+function current() {
+  return customers.find(c => c.id === openId);
+}
+
+function renderDetail() {
+  const c = current();
+  if (!c) return;
+
+  const pass = showPassword ? esc(c.password) : "•".repeat(Math.max(6, (c.password || "").length));
+  $("detailBody").innerHTML = `
+    <div class="detail-top">
+      <div class="avatar">${esc((c.name || "?").trim().charAt(0).toUpperCase())}</div>
+      <div>
+        <h3>${esc(c.name)}</h3>
+        <small>Customer since ${c.createdAt?.toDate ? c.createdAt.toDate().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "today"}</small>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info"><span>CUSTOMER NAME</span><strong>${esc(c.name)}</strong></div>
+      <div class="info"><span>PHONE</span><strong>${esc(c.phone || "-")}</strong></div>
+      <div class="info"><span>VEHICLE NUMBER</span><strong>${esc(c.vehicleNo)}</strong></div>
+      <div class="info"><span>VEHICLE NAME</span><strong>${esc(c.vehicleName)}</strong></div>
+      <div class="info pass">
+        <span>ACCOUNT LOGIN</span>
+        <p style="font-size:13px;color:#555;margin-bottom:8px">Login ID (vehicle number): <strong>${esc(c.vehicleNo)}</strong></p>
+        <div class="pass-line">
+          <strong>${pass}</strong>
+          <button type="button" class="btn light small" data-action="toggle-pass">${showPassword ? "Hide" : "Show"}</button>
+          <button type="button" class="btn light small" data-action="copy-pass">Copy</button>
+        </div>
+      </div>
+    </div>`;
+
+  const services = [...(c.services || [])].sort((a, b) => {
+    if (a.status !== b.status) return a.status === "upcoming" ? -1 : 1;
+    return a.status === "upcoming"
+      ? (a.date || "").localeCompare(b.date || "")
+      : (b.date || "").localeCompare(a.date || "");
+  });
+
+  $("serviceList").innerHTML = services.length ? services.map(s => `
+    <div class="svc">
+      <div>
+        <h4>${esc(s.title)}</h4>
+        <p>${esc(s.details || s.title)} · ${esc(formatDate(s.date))}</p>
+      </div>
+      <div class="svc-actions">
+        <span class="chip ${s.status === "completed" ? "done" : "up"}">${s.status === "completed" ? "COMPLETED" : "UPCOMING"}</span>
+        ${s.bill?.assigned ? `<span class="chip bill">BILL ASSIGNED</span>` : ""}
+        ${s.status === "completed" ? `<button type="button" class="btn primary small" data-action="svc-bill" data-sid="${esc(s.id)}">🧾 Bill</button>` : ""}
+        <button type="button" class="btn light small" data-action="svc-toggle" data-sid="${esc(s.id)}">
+          ${s.status === "completed" ? "Mark upcoming" : "Mark completed"}
+        </button>
+        <button type="button" class="btn danger small" data-action="svc-delete" data-sid="${esc(s.id)}">Delete</button>
+      </div>
+    </div>`).join("") : `<div class="svc-empty">No services yet. Add one below.</div>`;
+}
+
+$("detailModal").addEventListener("click", async e => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const c = current();
+  if (!c) return;
+  const action = btn.dataset.action;
+
+  if (action === "toggle-pass") {
+    showPassword = !showPassword;
+    renderDetail();
+    return;
+  }
+
+  if (action === "copy-pass") {
+    try {
+      await navigator.clipboard.writeText(c.password || "");
+      toast("Password copied");
+    } catch {
+      showPassword = true;
+      renderDetail();
+      toast("Couldn't copy automatically. The password is shown, so copy it by hand.");
+    }
+    return;
+  }
+
+  const sid = btn.dataset.sid;
+  let services = [...(c.services || [])];
+
+  if (action === "svc-bill") {
+    openBill(sid);
+    return;
+  }
+
+  let openBillAfter = false;
+  if (action === "svc-toggle") {
+    openBillAfter = services.find(s => s.id === sid)?.status !== "completed";
+    services = services.map(s => s.id === sid
+      ? { ...s, status: s.status === "completed" ? "upcoming" : "completed" }
+      : s);
+  } else if (action === "svc-delete") {
+    const s = services.find(x => x.id === sid);
+    if (!confirm(`Delete the service "${s?.title}"?`)) return;
+    services = services.filter(x => x.id !== sid);
+  } else {
+    return;
+  }
+
+  busy(btn, true, "…");
+  try {
+    await updateDoc(doc(db, "customers", c.id), { services, updatedAt: serverTimestamp() });
+    toast(action === "svc-delete" ? "Service deleted" : "Service updated");
+    // Just marked completed: open the bill straight away
+    if (openBillAfter) openBill(sid);
+  } catch (err) {
+    setError("serviceError", authErrorMessage(err));
+    busy(btn, false);
+  }
+});
+
+$("serviceForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  setError("serviceError", "");
+  const c = current();
+  if (!c) return;
+
+  const title = $("sTitle").value.trim();
+  const date = $("sDate").value;
+  if (!title) return setError("serviceError", "Please enter the service title.");
+  if (!date) return setError("serviceError", "Please choose the service date.");
+
+  const service = {
+    id: makeId(),
+    title,
+    details: $("sDetails").value.trim(),
+    date,
+    status: $("sStatus").value
+  };
+
+  const btn = $("addServiceBtn");
+  busy(btn, true, "Adding…");
+  try {
+    await updateDoc(doc(db, "customers", c.id), {
+      services: [...(c.services || []), service],
+      updatedAt: serverTimestamp()
+    });
+    $("sTitle").value = "";
+    $("sDetails").value = "";
+    toast("Service added");
+    // Added as completed: open the bill straight away
+    if (service.status === "completed") openBill(service.id);
+  } catch (err) {
+    setError("serviceError", authErrorMessage(err));
+  } finally {
+    busy(btn, false);
+  }
+});
+
+/* ---------- bill ---------- */
+function billService() {
+  return current()?.services?.find(s => s.id === billSid);
+}
+
+function currentBill(s) {
+  return s?.bill || { no: draftBillNo, date: todayISO(), items: [], assigned: false };
+}
+
+function openBill(sid) {
+  billSid = sid;
+  draftBillNo = newBillNo();
+  setError("billError", "");
+  $("billItemForm").reset();
+  openModal("billModal");
+  renderBill();
+  setTimeout(() => $("bName").focus(), 50);
+}
+
+function renderBill() {
+  const c = current();
+  const s = billService();
+  if (!c || !s) { closeModal("billModal"); return; }
+  const bill = currentBill(s);
+
+  $("billSub").textContent = `${c.name} · ${c.vehicleNo} · ${s.title}`;
+
+  $("billStatus").className = "bill-status" + (bill.assigned ? " assigned" : "");
+  $("billStatus").textContent = bill.assigned
+    ? "✓ This bill is assigned. The customer can see and download it. Any change you make shows to them straight away."
+    : "Add the services / products and their prices, then download the bill or assign it to the customer.";
+
+  $("billItems").innerHTML = bill.items.map((it, i) => `
+    <div class="bill-item">
+      <span class="name">${i + 1}. ${esc(it.name)}</span>
+      <span class="right">${money(it.price)}
+        <button type="button" class="btn danger small" data-bill-del="${i}">✕</button>
+      </span>
+    </div>`).join("");
+
+  $("billTotal").textContent = money(billTotal(bill));
+  $("billPreview").innerHTML = billHTML(c, s, bill);
+  fitPreview($("billPreviewWrap"), $("billPreview"));
+
+  const assignBtn = $("assignBillBtn");
+  assignBtn.textContent = bill.assigned ? "Unassign Bill" : "Assign Bill to Customer";
+  assignBtn.className = "btn " + (bill.assigned ? "light" : "primary");
+}
+
+window.addEventListener("resize", () => {
+  if (billSid) fitPreview($("billPreviewWrap"), $("billPreview"));
+});
+
+async function saveBill(bill) {
+  const c = current();
+  const services = (c.services || []).map(s => s.id === billSid ? { ...s, bill } : s);
+  await updateDoc(doc(db, "customers", c.id), { services, updatedAt: serverTimestamp() });
+}
+
+$("billItemForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  setError("billError", "");
+  const s = billService();
+  if (!s) return;
+
+  const name = $("bName").value.trim();
+  const priceText = $("bPrice").value.trim();
+  const price = Number(priceText);
+  if (!name) return setError("billError", "Please enter the service or product name.");
+  if (priceText === "" || !isFinite(price) || price < 0) return setError("billError", "Please enter a valid price.");
+
+  const bill = currentBill(s);
+  const btn = $("bAddBtn");
+  busy(btn, true, "Adding…");
+  try {
+    await saveBill({ ...bill, items: [...bill.items, { name, price: Math.round(price * 100) / 100 }] });
+    $("bName").value = "";
+    $("bPrice").value = "";
+    $("bName").focus();
+  } catch (err) {
+    setError("billError", authErrorMessage(err));
+  } finally {
+    busy(btn, false);
+  }
+});
+
+$("billItems").addEventListener("click", async e => {
+  const del = e.target.closest("[data-bill-del]");
+  if (!del) return;
+  const s = billService();
+  if (!s?.bill) return;
+  const idx = Number(del.dataset.billDel);
+  busy(del, true, "…");
+  try {
+    await saveBill({ ...s.bill, items: s.bill.items.filter((_, i) => i !== idx) });
+  } catch (err) {
+    setError("billError", authErrorMessage(err));
+    busy(del, false);
+  }
+});
+
+$("downloadBillBtn").addEventListener("click", async () => {
+  setError("billError", "");
+  const c = current();
+  const s = billService();
+  const bill = currentBill(s);
+  if (!bill.items.length) return setError("billError", "Add at least one item before downloading the bill.");
+
+  const btn = $("downloadBillBtn");
+  busy(btn, true, "Preparing PDF…");
+  try {
+    await downloadBill(c, s, bill);
+    toast("Bill downloaded");
+  } catch (err) {
+    setError("billError", authErrorMessage(err));
+  } finally {
+    busy(btn, false);
+  }
+});
+
+$("assignBillBtn").addEventListener("click", async () => {
+  setError("billError", "");
+  const c = current();
+  const s = billService();
+  const bill = currentBill(s);
+
+  if (!bill.assigned && !bill.items.length) {
+    return setError("billError", "Add at least one item before assigning the bill.");
+  }
+  if (bill.assigned && !confirm(`Unassign this bill? ${c.name} will no longer see it.`)) return;
+
+  const btn = $("assignBillBtn");
+  busy(btn, true, bill.assigned ? "Unassigning…" : "Assigning…");
+  try {
+    await saveBill({ ...bill, assigned: !bill.assigned, assignedAt: bill.assigned ? null : new Date().toISOString() });
+    toast(bill.assigned ? "Bill unassigned" : `Bill assigned to ${c.name}`);
+  } catch (err) {
+    setError("billError", authErrorMessage(err));
+  } finally {
+    busy(btn, false);
+  }
+});
+
+/* ---------- add / edit customer ---------- */
+function openForm(c) {
+  editingId = c ? c.id : null;
+  setError("formError", "");
+  $("formTitle").textContent = c ? "Edit Customer" : "Add Customer";
+  $("saveBtn").textContent = c ? "Save Changes" : "Save Customer";
+  $("fName").value = c?.name || "";
+  $("fPhone").value = c?.phone || "";
+  $("fVehicleNo").value = c?.vehicleNo || "";
+  $("fVehicleNo").disabled = !!c;
+  $("vehicleHint").textContent = c
+    ? "Vehicle number can't be changed. To change it, delete this customer and add them again."
+    : "The customer logs in with this number. It can't be changed later.";
+  $("fVehicleName").value = c?.vehicleName || "";
+  $("fPassword").value = c?.password || randomPassword();
+  openModal("formModal");
+  setTimeout(() => $("fName").focus(), 50);
+}
+
+$("addBtn").addEventListener("click", () => openForm(null));
+$("editBtn").addEventListener("click", () => { const c = current(); if (c) openForm(c); });
+$("genPass").addEventListener("click", () => { $("fPassword").value = randomPassword(); });
+
+$("customerForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  setError("formError", "");
+
+  const data = {
+    name: $("fName").value.trim(),
+    phone: $("fPhone").value.trim(),
+    vehicleNo: tidyVehicle($("fVehicleNo").value),
+    vehicleName: $("fVehicleName").value.trim(),
+    password: $("fPassword").value.trim()
+  };
+
+  if (!data.name) return setError("formError", "Please enter the customer name.");
+  if (!editingId && normalizeVehicle(data.vehicleNo).length < 4) return setError("formError", "Please enter a valid vehicle number.");
+  if (!data.vehicleName) return setError("formError", "Please enter the vehicle name.");
+  if (data.password.length < 3) return setError("formError", "Password must be at least 3 characters.");
+
+  if (!editingId) {
+    const key = normalizeVehicle(data.vehicleNo);
+    const existing = customers.find(c => c.vehicleKey === key);
+    if (existing) return setError("formError", `Vehicle ${data.vehicleNo} is already added for ${existing.name}.`);
+  }
+
+  const btn = $("saveBtn");
+  busy(btn, true, "Saving…");
+  try {
+    if (editingId) {
+      await updateCustomer(customers.find(c => c.id === editingId), data);
+      toast("Customer updated");
+    } else {
+      await createCustomer(data);
+      toast(`${data.name} added. They can log in with ${data.vehicleNo}`);
+    }
+    closeModal("formModal");
+  } catch (err) {
+    setError("formError", authErrorMessage(err));
+  } finally {
+    busy(btn, false);
+  }
+});
+
+// Customer document id = vehicle number without spaces (e.g. TN72AB1234),
+// so login.html can find the customer directly from what they type.
+async function createCustomer(data) {
+  const id = normalizeVehicle(data.vehicleNo);
+  const ref = doc(db, "customers", id);
+  const existing = await getDoc(ref);
+  if (existing.exists()) {
+    throw new Error(`Vehicle ${data.vehicleNo} is already added for ${existing.data().name}.`);
+  }
+  await setDoc(ref, {
+    ...data,
+    vehicleKey: id,
+    services: [],
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  });
+}
+
+async function updateCustomer(c, data) {
+  if (!c) throw new Error("This customer no longer exists.");
+
+  await updateDoc(doc(db, "customers", c.id), {
+    name: data.name,
+    phone: data.phone,
+    vehicleName: data.vehicleName,
+    password: data.password,
+    updatedAt: serverTimestamp()
+  });
+}
+
+/* ---------- delete customer ---------- */
+$("deleteBtn").addEventListener("click", async () => {
+  const c = current();
+  if (!c) return;
+  if (!confirm(`Delete ${c.name} (${c.vehicleNo})?\n\nTheir login and all their services will be removed. This can't be undone.`)) return;
+
+  const btn = $("deleteBtn");
+  busy(btn, true, "Deleting…");
+
+  try {
+    await deleteDoc(doc(db, "customers", c.id));
+    closeModal("detailModal");
+    toast(`${c.name} deleted`);
+  } catch (err) {
+    setError("serviceError", authErrorMessage(err));
+  } finally {
+    busy(btn, false);
+  }
+});
+</script>
+
+</body>
+</html>

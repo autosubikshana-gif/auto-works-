@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Paste this into Firebase Console → Firestore Database → Rules, then click Publish.
+//
+// WARNING: this app does not use Firebase Authentication, so these rules cannot tell
+// the admin apart from anyone else. Anyone who has the website's Firebase config can
+// read and change customer records. Fine for a demo; not safe for real customer data.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // One document per customer. Document id = vehicle number without spaces, e.g. TN72AB1234
+    match /customers/{vehicleId} {
+      allow read, delete: if true;
+
+      // Only allow writes that look like a real customer record.
+      allow create, update: if request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.vehicleNo is string
+        && request.resource.data.vehicleName is string
+        && request.resource.data.password is string
+        && request.resource.data.password.size() > 0
+        && request.resource.data.services is list;
+    }
+
+    // Everything else is locked.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
