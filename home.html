@@ -753,7 +753,7 @@ let openBillSid = null;  // service whose bill popup is open
 function logout(reason) {
   if (unsubscribe) unsubscribe();
   clearSession();
-  location.replace("login.html" + (reason ? "?reason=" + reason : ""));
+  location.replace("index.html" + (reason ? "?reason=" + reason : ""));
 }
 
 // Only logged-in customers can see this page.
