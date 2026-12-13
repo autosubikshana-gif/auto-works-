@@ -918,7 +918,7 @@ import { billHTML, billTotal, money, newBillNo, fitPreview, downloadBill } from 
 
 // Only the admin (muthu / 123 on login.html) can open this page.
 if (getSession()?.role !== "admin") {
-  location.replace("login.html");
+  location.replace("index.html");
   throw new Error("Not logged in as admin");
 }
 
