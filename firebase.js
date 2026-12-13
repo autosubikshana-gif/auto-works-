@@ -14,8 +14,8 @@ export const firebaseConfig = {
 };
 
 // Admin login (typed on login.html)
-export const ADMIN_USERNAME = "muthu";
-export const ADMIN_PASSWORD = "123";
+export const ADMIN_USERNAME = "9025084953";
+export const ADMIN_PASSWORD = "kutty9025";
 
 export const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
